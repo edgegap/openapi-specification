@@ -174,6 +174,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - apps:write
   /v1/app/{app_name}:
     get:
       summary: Get App
@@ -242,6 +244,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - apps:read
     patch:
       summary: Update App
       deprecated: false
@@ -340,6 +344,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - apps:write
     delete:
       summary: Delete App
       deprecated: false
@@ -403,6 +409,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - apps:write
   /v1/apps:
     get:
       summary: List Apps
@@ -536,6 +544,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - apps:read
   /v1/app/{app_name}/version:
     post:
       summary: Create App Version
@@ -826,6 +836,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - apps:write
   /v1/app/{app_name}/version/{version_name}:
     get:
       summary: Get App Version
@@ -908,6 +920,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - apps:read
     patch:
       summary: Update App Version
       deprecated: false
@@ -1145,6 +1159,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - apps:write
     delete:
       summary: Delete App Version
       deprecated: false
@@ -1219,6 +1235,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - apps:write
   /v1/app/{app_name}/versions:
     get:
       summary: List App Versions
@@ -1335,6 +1353,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - apps:read
   /v1/container-registry/images/{image_name}/tags/bulk-delete:
     post:
       summary: Delete Image Tags
@@ -1493,6 +1513,8 @@ paths:
                   - message
       security:
         - ApiToken: []
+        - OAuth:
+            - registry:write
   /v1/container-registry/images/{image_name}/tags:
     get:
       summary: List Image Tags
@@ -1638,6 +1660,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - registry:read
   /v1/container-registry/images/{image_name}/tags/{tag_name}:
     delete:
       summary: Delete Image Tag
@@ -1736,6 +1760,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - registry:write
   /v1/deployments/{deployment_id}/tags:
     post:
       summary: Create Tag
@@ -1821,6 +1847,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - deployments:write
     get:
       summary: List Tags
       deprecated: false
@@ -1949,6 +1977,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - deployments:read
   /v1/deployments/{deployment_id}/tags/{tag_name}:
     get:
       summary: Get Tag
@@ -2025,6 +2055,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - deployments:read
     patch:
       summary: Update Tag
       deprecated: false
@@ -2116,6 +2148,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - deployments:write
     delete:
       summary: Delete Tag
       deprecated: false
@@ -2188,6 +2222,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - deployments:write
   /v1/status/{deployment_id}:
     get:
       summary: Get Deployment
@@ -2264,6 +2300,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - deployments:read
   /v1/deployments:
     get:
       summary: List Deployments
@@ -2450,6 +2488,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - deployments:read
   /v1/stop/{deployment_id}:
     delete:
       summary: Stop Deployment
@@ -2566,6 +2606,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - deployments:write
   /v1/deployments/bulk-stop:
     post:
       summary: Stop Deployments
@@ -2681,6 +2723,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - deployments:write
   /v1/self/stop/{deployment_id}/{stop_key}:
     delete:
       summary: Self-Stop Deployment
@@ -2915,6 +2959,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - deployments:read
   /v1/metrics/deployment/{deployment_id}:
     get:
       summary: Get Deployment Metrics
@@ -3055,6 +3101,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - deployments:read
   /v1/deployments/{deployment_id}:report:
     post:
       summary: Report a Deployment
@@ -3149,6 +3197,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - deployments:write
   /v1/deploy:
     post:
       summary: ⚠️ Deploy Server
@@ -3416,6 +3466,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - deployments:write
   /v1/deployments/{request_id}:
     patch:
       summary: ⚠️ Updates properties of a deployment
@@ -3504,6 +3556,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - deployments:write
   /v1/locations:
     get:
       summary: List Cloud Locations
@@ -3650,6 +3704,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - locations:read
   /v1/locations/beacons:
     get:
       summary: List Ping Beacons
@@ -3771,6 +3827,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - locations:read
   /v1/relays/sessions:
     post:
       summary: Create a Relay Session
@@ -4476,6 +4534,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - storage:write
   /v1/storage/endpoint/{endpoint_name}/pull-profile/{pull_profile_name}:
     get:
       summary: Get a Pull Profile
@@ -4551,6 +4611,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - storage:read
     patch:
       summary: Update a Pull Profile
       deprecated: false
@@ -4665,6 +4727,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - storage:write
     delete:
       summary: Delete a Pull Profile
       deprecated: false
@@ -4737,6 +4801,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - storage:write
   /v1/storage/endpoint/{endpoint_name}/pull-profiles:
     get:
       summary: List All Pull Profile of an Endpoint Storage
@@ -4869,6 +4935,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - storage:read
   /v1/storage/endpoint/{endpoint_name}/pull-profile/{pull_profile_name}/app/{app_name}/version/{version_name}:
     put:
       summary: Link a Pull Profile to an Application Version
@@ -4991,6 +5059,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - storage:write
     delete:
       summary: Unlink a Pull Profile From an Application Version
       deprecated: false
@@ -5077,6 +5147,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - storage:write
   /v1/storage/endpoint:
     post:
       summary: Create a New Endpoint Storage
@@ -5246,6 +5318,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - storage:write
   /v1/storage/endpoint/{endpoint_name}:
     get:
       summary: Get an Endpoint Storage
@@ -5316,6 +5390,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - storage:read
     patch:
       summary: Update an Endpoint Storage
       deprecated: false
@@ -5485,6 +5561,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - storage:write
     delete:
       summary: Delete an Endpoint Storage
       deprecated: false
@@ -5543,6 +5621,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - storage:write
   /v1/storage/endpoints:
     get:
       summary: List All Endpoint Storage
@@ -5627,6 +5707,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - storage:read
   /v2/deployments:
     post:
       summary: '[v2] Deploy'
@@ -5761,6 +5843,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - deployments:write
   /v2/private-fleets/{fleet-name}/hosts:
     get:
       summary: List Private Fleet Hosts
@@ -6061,6 +6145,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - fleets:read
   /v2/private-fleets/deployments:
     post:
       summary: Deploy to Fleet
@@ -6271,6 +6357,8 @@ paths:
           headers: {}
       security:
         - ApiToken: []
+        - OAuth:
+            - deployments:write
   /v3/container-registry:
     get:
       operationId: getContainerRegistry
@@ -17918,9 +18006,18 @@ components:
         Grants what its scopes allow."
       flows:
         authorizationCode:
-          authorizationUrl: https://api.edgegap.com/oauth2/authorize
-          tokenUrl: https://api.edgegap.com/oauth2/token
+          authorizationUrl: https://auth.edgegap.com/oauth2/authorize
+          tokenUrl: https://auth.edgegap.com/oauth2/token
+          refreshUrl: https://auth.edgegap.com/oauth2/token
           scopes:
+            apps:read: List applications and read their settings, their versions and version settings.
+            apps:write: Create, update and delete applications and app versions.
+            deployments:read: List deployments and read their status, tags, container logs and metrics.
+            deployments:write: Deploy servers, including to private fleets, stop and report deployments, update their properties, and add, update and remove their tags. Deployments are billed while they run.
+            fleets:read: List the hosts of the organization's private fleets.
+            locations:read: List cloud locations and ping beacons.
+            storage:read: List endpoint storages and pull profiles and read their settings.
+            storage:write: Create, update and delete endpoint storages and pull profiles, and link or unlink pull profiles to app versions.
             matchmaker:read: List matchmaking instances and read their 
               configuration and generated OpenAPI document, the configuration 
               templates and the available locations.
