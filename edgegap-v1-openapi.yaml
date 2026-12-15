@@ -8,7 +8,7 @@ info:
     target="_blank">the official documentation.</a> If you have any questions or
     feature suggestions, <a href="http://discord.gg/NgCnkHbsGp"
     target="_blank">contact us on Discord</a>.</p>
-  version: 2026.11.24
+  version: 2026.12.15
   termsOfService: https://app.edgegap.com/terms-and-conditions
   contact:
     name: Contact
@@ -621,8 +621,8 @@ paths:
                     Image downloads exceeding this period (seconds) will timeout
                     and be marked as Error.
                   minimum: 15
-                  default: 10
-                  example: 10
+                  default: 15
+                  example: 15
                 max_duration:
                   type: integer
                   description: >-
@@ -985,8 +985,8 @@ paths:
                     Image downloads exceeding this period (seconds) will timeout
                     and be marked as Error.
                   minimum: 15
-                  default: 10
-                  example: 10
+                  default: 15
+                  example: 15
                 max_duration:
                   type: integer
                   description: >-
@@ -5969,8 +5969,8 @@ components:
             Image downloads exceeding this period (seconds) will timeout and be
             marked as Error.
           minimum: 15
-          default: 10
-          example: 10
+          default: 15
+          example: 15
         max_duration:
           type: integer
           description: >-
