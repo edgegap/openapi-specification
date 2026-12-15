@@ -7,7 +7,7 @@
 set -euo pipefail
 
 BASE="$(git merge-base "${1:?usage: $0 <base-ref-or-sha>}" HEAD)"
-SPECS=(edgegap-v1-openapi.yaml edgegap-v2-openapi.yaml edgegap-openapi.yaml)
+SPECS=(edgegap-openapi.yaml)
 
 # Print the first "  version:" value under the top-level "info:" block.
 info_version() {
