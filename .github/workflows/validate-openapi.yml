@@ -1,4 +1,4 @@
-name: Validate OpenAPI specs
+name: Validate OpenAPI spec
 
 on:
   pull_request:
@@ -9,30 +9,18 @@ on:
 
 jobs:
   validate:
-    name: Validate ${{ matrix.spec }}
+    name: Validate edgegap-openapi.yaml
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        spec:
-          - edgegap-v1-openapi.yaml
-          - edgegap-v2-openapi.yaml
-
-    # Run Swagger Editor locally so specs are not sent to editor.swagger.io.
-    # Pinned to Swagger Editor 4: swagger-editor-validate drives the Editor 4 UI
-    # and times out against Editor 5 (the current `latest`). Editor 4 serves on 8080.
-    services:
-      swagger-editor:
-        image: swaggerapi/swagger-editor:v4.14.8
-        ports:
-          - 80:8080
-
     steps:
       - uses: actions/checkout@v4
 
-      - name: Validate ${{ matrix.spec }}
-        uses: swaggerexpert/swagger-editor-validate@v1
+      - uses: actions/setup-python@v5
         with:
-          swagger-editor-url: http://localhost/
-          definition-file: ${{ matrix.spec }}
-          default-timeout: 20000
+          python-version: '3.12'
+
+      # Swagger Editor 4 can't validate OpenAPI 3.1, so the spec is checked
+      # locally with openapi-spec-validator (nothing is sent to a website).
+      - name: Validate edgegap-openapi.yaml (OpenAPI 3.1)
+        run: |
+          pip install openapi-spec-validator==0.9.0
+          python -m openapi_spec_validator edgegap-openapi.yaml
